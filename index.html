@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Daily English Expressions — Collection</title>
 <style>
-  :root { --bg:#0f172a; --surface:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --primary-fg:#fff; }
+  :root { --bg:#0f172a; --surface:#1e293b; --surface-2:#334155; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --primary:#3b82f6; --primary-fg:#fff; --success:#16a34a; --success-fg:#fff; }
   @media (prefers-color-scheme: light) {
-    :root { --bg:#f8fafc; --surface:#ffffff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --primary:#2563eb; --primary-fg:#fff; }
+    :root { --bg:#f8fafc; --surface:#ffffff; --surface-2:#f1f5f9; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --primary:#2563eb; --primary-fg:#fff; --success:#15803d; --success-fg:#fff; }
   }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
@@ -17,29 +17,95 @@
   .prog-track { height:10px; background:var(--border); border-radius:999px; overflow:hidden; margin-bottom:24px; }
   .prog-fill { height:100%; background:var(--primary); width:1.2%; }
   .grid { display:grid; gap:14px; }
-  .day-card { display:block; text-decoration:none; color:inherit; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; transition:border-color .15s; }
+  .day-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; transition:border-color .15s; }
   .day-card:hover { border-color:var(--primary); }
-  .day-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .day-link { display:block; text-decoration:none; color:inherit; }
+  .day-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
   .day-badge { background:var(--primary); color:var(--primary-fg); font-size:12px; font-weight:700; padding:3px 9px; border-radius:6px; }
+  .practice-pill { background:var(--surface-2); color:var(--muted); font-size:12px; font-weight:600; padding:3px 9px; border-radius:6px; }
+  .practice-pill.done { background:var(--success); color:var(--success-fg); }
   .day-date { color:var(--muted); font-size:13px; }
   .expr-list { margin:0; padding-left:18px; font-size:14px; line-height:1.7; }
   .kr { color:var(--muted); font-size:13px; }
+  .day-actions { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); flex-wrap:wrap; }
+  .btn { border:1px solid var(--border); background:var(--surface-2); color:var(--text); border-radius:7px; padding:6px 11px; font-size:12px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px; }
+  .btn:hover { opacity:0.9; }
+  .btn-complete { background:var(--success); border-color:var(--success); color:var(--success-fg); }
+  .hidden { display:none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Daily English Expressions Collection</h1>
-  <div class="sub">1 lesson(s) collected · 5 / 405 expressions covered (1.2%)</div>
+  <div class="sub">1 lesson(s) collected · 5 / 405 expressions covered (1.2%) · <strong id="totalPractices">Total practices: 0</strong></div>
   <div class="prog-track"><div class="prog-fill"></div></div>
   <div class="grid">
-        <a class="day-card" href="2026-12-29_day01.html">
-          <div class="day-head">
-            <span class="day-badge">Day 01</span>
-            <span class="day-date">2026-12-29</span>
+        <div class="day-card" data-day-key="2026-12-29_day01.html">
+          <a class="day-link" href="2026-12-29_day01.html">
+            <div class="day-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="day-badge">Day 01</span>
+                <span class="practice-pill" data-count-label>Practiced: 0×</span>
+              </div>
+              <span class="day-date">2026-12-29</span>
+            </div>
+            <ul class="expr-list"><li><strong>Keep up the good work.</strong> <span class='kr'>— 계속 열심히 해. 계속 수고해.</span></li><li><strong>Come with me.</strong> <span class='kr'>— 같이 가자. 이리 와봐. 따라와.</span></li><li><strong>Why the long face?</strong> <span class='kr'>— 왜 시무룩한 얼굴을 하고 있어?</span></li><li><strong>What&#x27;s in it for me?</strong> <span class='kr'>— 나한테 돌아오는 건 뭔데?</span></li><li><strong>Just in case</strong> <span class='kr'>— 혹시 모르니까, 만약을 대비해서</span></li></ul>
+          </a>
+          <div class="day-actions">
+            <a class="btn" href="2026-12-29_day01.html">Open Lesson →</a>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-undo hidden" data-undo-btn title="Decrease practice count">−</button>
+              <button type="button" class="btn btn-complete" data-complete-btn>✓ Complete Practice</button>
+            </div>
           </div>
-          <ul class="expr-list"><li><strong>Keep up the good work.</strong> <span class='kr'>— 계속 열심히 해. 계속 수고해.</span></li><li><strong>Come with me.</strong> <span class='kr'>— 같이 가자. 이리 와봐. 따라와.</span></li><li><strong>Why the long face?</strong> <span class='kr'>— 왜 시무룩한 얼굴을 하고 있어?</span></li><li><strong>What&#x27;s in it for me?</strong> <span class='kr'>— 나한테 돌아오는 건 뭔데?</span></li><li><strong>Just in case</strong> <span class='kr'>— 혹시 모르니까, 만약을 대비해서</span></li></ul>
-        </a>
+        </div>
         </div>
 </div>
+<script>
+const PRACTICE_STORAGE_KEY = "english_study_practice_counts_v1";
+
+function loadCounts() {
+  try { return JSON.parse(localStorage.getItem(PRACTICE_STORAGE_KEY) || "{}"); }
+  catch (_) { return {}; }
+}
+function saveCounts(map) {
+  try { localStorage.setItem(PRACTICE_STORAGE_KEY, JSON.stringify(map)); } catch (_) {}
+}
+
+function renderCounts() {
+  const counts = loadCounts();
+  let total = 0;
+  document.querySelectorAll(".day-card").forEach(card => {
+    const key = card.getAttribute("data-day-key");
+    const n = counts[key] || 0;
+    total += n;
+    const pill = card.querySelector("[data-count-label]");
+    const undoBtn = card.querySelector("[data-undo-btn]");
+    pill.textContent = n > 0 ? `✓ Practiced: ${n}×` : "Practiced: 0×";
+    pill.classList.toggle("done", n > 0);
+    undoBtn.classList.toggle("hidden", n <= 0);
+  });
+  document.getElementById("totalPractices").textContent = `Total practices: ${total}`;
+}
+
+document.querySelectorAll(".day-card").forEach(card => {
+  const key = card.getAttribute("data-day-key");
+  card.querySelector("[data-complete-btn]").onclick = () => {
+    const counts = loadCounts();
+    counts[key] = (counts[key] || 0) + 1;
+    saveCounts(counts);
+    renderCounts();
+  };
+  card.querySelector("[data-undo-btn]").onclick = () => {
+    const counts = loadCounts();
+    counts[key] = Math.max(0, (counts[key] || 0) - 1);
+    saveCounts(counts);
+    renderCounts();
+  };
+});
+
+window.addEventListener("pageshow", renderCounts);
+renderCounts();
+</script>
 </body>
 </html>
