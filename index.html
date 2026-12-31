@@ -18,7 +18,8 @@
   .prog-fill { height:100%; background:var(--primary); width:3.7%; }
   .section-label { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:0 0 10px; }
   .grid { display:grid; gap:14px; }
-  .day-card, .test-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; transition:border-color .15s; }
+  .day-card, .test-card, .sync-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; transition:border-color .15s; }
+  .sync-card { border-color: var(--primary); }
   .test-card { border-color: var(--purple); }
   .day-card:hover { border-color:var(--primary); }
   .day-link { display:block; text-decoration:none; color:inherit; }
@@ -45,7 +46,7 @@
   <h1>Daily English Expressions Collection</h1>
   <div class="sub">3 lesson(s) collected · 15 / 405 expressions covered (3.7%) · <strong id="totalPractices">Total practices: 0</strong></div>
   <div class="prog-track"><div class="prog-fill"></div></div>
-  <div id="cloudSyncBar" class="day-card" style="margin-bottom:20px;"></div>
+  <div id="cloudSyncBar" class="sync-card" style="margin-bottom:20px;"></div>
   
   <div class="section-label">Season Review Tests (Every 3 Days)</div>
   <div class="grid" style="margin-bottom:26px;">
@@ -149,15 +150,17 @@ function loadScores() {
 function renderCounts() {
   const counts = loadCounts();
   let total = 0;
-  document.querySelectorAll(".day-card").forEach(card => {
+  document.querySelectorAll(".day-card[data-day-key]").forEach(card => {
     const key = card.getAttribute("data-day-key");
     const n = counts[key] || 0;
     total += n;
     const pill = card.querySelector("[data-count-label]");
     const undoBtn = card.querySelector("[data-undo-btn]");
-    pill.textContent = n > 0 ? `✓ Practiced: ${n}×` : "Practiced: 0×";
-    pill.classList.toggle("done", n > 0);
-    undoBtn.classList.toggle("hidden", n <= 0);
+    if (pill) {
+      pill.textContent = n > 0 ? `✓ Practiced: ${n}×` : "Practiced: 0×";
+      pill.classList.toggle("done", n > 0);
+    }
+    if (undoBtn) undoBtn.classList.toggle("hidden", n <= 0);
   });
   document.getElementById("totalPractices").textContent = `Total practices: ${total}`;
 }
@@ -189,16 +192,18 @@ function renderTestScores() {
   });
 }
 
-document.querySelectorAll(".day-card").forEach(card => {
+document.querySelectorAll(".day-card[data-day-key]").forEach(card => {
   const key = card.getAttribute("data-day-key");
-  card.querySelector("[data-complete-btn]").onclick = () => {
+  const compBtn = card.querySelector("[data-complete-btn]");
+  const undoBtn = card.querySelector("[data-undo-btn]");
+  if (compBtn) compBtn.onclick = () => {
     const counts = loadCounts();
     counts[key] = (counts[key] || 0) + 1;
     saveCounts(counts);
     renderCounts();
     if (window.StudySync) window.StudySync.pushState();
   };
-  card.querySelector("[data-undo-btn]").onclick = () => {
+  if (undoBtn) undoBtn.onclick = () => {
     const counts = loadCounts();
     counts[key] = Math.max(0, (counts[key] || 0) - 1);
     saveCounts(counts);
