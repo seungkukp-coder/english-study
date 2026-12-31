@@ -45,6 +45,7 @@
   <h1>Daily English Expressions Collection</h1>
   <div class="sub">3 lesson(s) collected · 15 / 405 expressions covered (3.7%) · <strong id="totalPractices">Total practices: 0</strong></div>
   <div class="prog-track"><div class="prog-fill"></div></div>
+  <div id="cloudSyncBar" class="day-card" style="margin-bottom:20px;"></div>
   
   <div class="section-label">Season Review Tests (Every 3 Days)</div>
   <div class="grid" style="margin-bottom:26px;">
@@ -128,6 +129,7 @@
         </div>
         </div>
 </div>
+<script src="sync.js"></script>
 <script>
 const PRACTICE_STORAGE_KEY = "english_study_practice_counts_v1";
 const SCORE_STORAGE_KEY = "english_study_test_scores_v1";
@@ -194,12 +196,14 @@ document.querySelectorAll(".day-card").forEach(card => {
     counts[key] = (counts[key] || 0) + 1;
     saveCounts(counts);
     renderCounts();
+    if (window.StudySync) window.StudySync.pushState();
   };
   card.querySelector("[data-undo-btn]").onclick = () => {
     const counts = loadCounts();
     counts[key] = Math.max(0, (counts[key] || 0) - 1);
     saveCounts(counts);
     renderCounts();
+    if (window.StudySync) window.StudySync.pushState();
   };
 });
 
@@ -207,7 +211,9 @@ function renderAll() {
   renderCounts();
   renderTestScores();
 }
-window.addEventListener("pageshow", renderAll);
+window.addEventListener("pageshow", () => { renderAll(); if (window.StudySync) window.StudySync.pullAndMerge(); });
+window.addEventListener("study-sync-updated", renderAll);
+if (window.StudySync) window.StudySync.mountFullBar(document.getElementById("cloudSyncBar"));
 renderAll();
 </script>
 </body>
