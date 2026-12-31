@@ -133,7 +133,10 @@
       <h1>Season Test 01 — Days 01–03</h1>
       <div class="sub">15 Flashcard Typing Questions + 15 Conversation Blank Questions (30 pts)</div>
     </div>
-    <a class="back" href="index.html">← All Daily Lessons</a>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span id="syncMiniBadge" class="muted"></span>
+      <a class="back" href="index.html">← All Daily Lessons</a>
+    </div>
   </div>
 
   <!-- SCORE BANNER (shown after Submit) -->
@@ -177,6 +180,7 @@
   </div>
 </div>
 
+<script src="sync.js"></script>
 <script>
 const SPEC = {"test_no": 1, "id": "test01_days01-03", "title": "Season Test 01 — Days 01–03", "subtitle": "15 Flashcard Typing Questions + 15 Conversation Blank Questions (30 pts)", "days": [1, 2, 3], "html_file": "test01_days01-03.html", "flashcards": [{"id": "q1", "day": 1, "unit": "Unit 377", "ko": "계속 열심히 해. 계속 수고해.", "en": "Keep up the good work."}, {"id": "q2", "day": 1, "unit": "Unit 195", "ko": "같이 가자. 이리 와봐. 따라와.", "en": "Come with me."}, {"id": "q3", "day": 1, "unit": "Unit 97", "ko": "왜 시무룩한 얼굴을 하고 있어?", "en": "Why the long face?"}, {"id": "q4", "day": 1, "unit": "Unit 286", "ko": "나한테 돌아오는 건 뭔데?", "en": "What's in it for me?"}, {"id": "q5", "day": 1, "unit": "Unit 229", "ko": "혹시 모르니까, 만약을 대비해서", "en": "Just in case"}, {"id": "q6", "day": 2, "unit": "Unit 196", "ko": "그냥 인사하려고 잠깐 들렀어.", "en": "I just came by to say hi."}, {"id": "q7", "day": 2, "unit": "Unit 293", "ko": "나 까다롭지 않아. 난 아무래도 좋아.", "en": "I'm easy."}, {"id": "q8", "day": 2, "unit": "Unit 258", "ko": "나에게 한번 기회를 줘.", "en": "Give me a shot."}, {"id": "q9", "day": 2, "unit": "Unit 187", "ko": "나한테 소리지르지 마.", "en": "Don't yell at me."}, {"id": "q10", "day": 2, "unit": "Unit 321", "ko": "네가 그걸 봤어야 하는데.", "en": "You should have seen it."}, {"id": "q11", "day": 3, "unit": "Unit 220", "ko": "너 완전 거짓말쟁이야.", "en": "You're so full of shit."}, {"id": "q12", "day": 3, "unit": "Unit 185", "ko": "도대체 몇 번이나 말해야 돼?", "en": "How many times do I have to tell you?"}, {"id": "q13", "day": 3, "unit": "Unit 335", "ko": "넌 가망이 없어.", "en": "You don't stand a chance."}, {"id": "q14", "day": 3, "unit": "Unit 181", "ko": "오해하지는 마.", "en": "Don't get me wrong."}, {"id": "q15", "day": 3, "unit": "Unit 284", "ko": "이건 너랑 상관없는 일이야.", "en": "This has nothing to do with you."}], "dialogues": [{"id": "td1", "title": "Coffee shop catch-up", "speaker": "Liam", "note": "(sighing over his laptop)", "line": "Oh hey, I didn't expect to see you here. Sorry, I'm just stressed about my presentation next week.", "segments": [{"type": "text", "value": "No worries, "}, {"type": "blank", "id": "1", "keyword": "가다, 오다", "answer": "I just came by to say hi"}, {"type": "text", "value": "! Hey, "}, {"type": "blank", "id": "2", "keyword": "기분, 감정", "answer": "why the long face"}, {"type": "text", "value": "? Your slides looked super sharp yesterday, so "}, {"type": "blank", "id": "3", "keyword": "회사, 일, 학교", "answer": "keep up the good work"}, {"type": "text", "value": "."}]}, {"id": "td2", "title": "Deciding on a weekend hike", "speaker": "Ethan", "note": "", "line": "Should we take the short trail or the mountain loop? Also, do you really need that extra jacket?", "segments": [{"type": "text", "value": "Either trail works for me, "}, {"type": "blank", "id": "4", "keyword": "무슨 상관이야?, 맘대로 해", "answer": "I'm easy"}, {"type": "text", "value": ". I always pack a light jacket "}, {"type": "blank", "id": "5", "keyword": "만약, 혹시, 우연", "answer": "just in case"}, {"type": "text", "value": " it gets windy at the top. Let's check the map board first—"}, {"type": "blank", "id": "6", "keyword": "가다, 오다", "answer": "come with me"}, {"type": "text", "value": "!"}]}, {"id": "td3", "title": "Bowling league tryouts", "speaker": "Owen", "note": "", "line": "I scored a perfect 300 on my first try last month! Still, I don't think you can make our team.", "segments": [{"type": "text", "value": "Haha, "}, {"type": "blank", "id": "7", "keyword": "속다, 믿다", "answer": "you're so full of shit"}, {"type": "text", "value": "! Nobody believes that—against our captain, "}, {"type": "blank", "id": "8", "keyword": "상태, 상황", "answer": "you don't stand a chance"}, {"type": "text", "value": ". Anyway, I've been practicing all week, so "}, {"type": "blank", "id": "9", "keyword": "응원, 시도", "answer": "give me a shot"}, {"type": "text", "value": "!"}]}, {"id": "td4", "title": "After a wild soccer game", "speaker": "Hannah", "note": "", "line": "Wait, did you leave your muddy cleats by the front door again? And why was Dad lecturing you earlier?", "segments": [{"type": "text", "value": ""}, {"type": "blank", "id": "10", "keyword": "괴롭히지 마", "answer": "How many times do I have to tell you"}, {"type": "text", "value": ", those are Kevin's cleats, not mine! And "}, {"type": "blank", "id": "11", "keyword": "무슨 상관이야?, 맘대로 해", "answer": "this has nothing to do with you"}, {"type": "text", "value": ", so drop it. On a brighter note, I scored a bicycle kick today—"}, {"type": "blank", "id": "12", "keyword": "기대, 착각, 실망, 후회", "answer": "you should have seen it"}, {"type": "text", "value": "!"}]}, {"id": "td5", "title": "Helping a friend move", "speaker": "Mason", "note": "(shouting in panic)", "line": "You stacked the fragile mugs on top of the heavy books?! Also, can you drive the last load across town?", "segments": [{"type": "text", "value": "Whoa, "}, {"type": "blank", "id": "13", "keyword": "괴롭히지 마", "answer": "don't yell at me"}, {"type": "text", "value": ", nothing broke! "}, {"type": "blank", "id": "14", "keyword": "걱정하지 마, 신경 쓰지 마, 오해하지 마", "answer": "Don't get me wrong"}, {"type": "text", "value": ", I'm happy to help you move—but if I drive across town in rush hour, "}, {"type": "blank", "id": "15", "keyword": "무슨 상관이야?, 맘대로 해", "answer": "what's in it for me"}, {"type": "text", "value": "?"}]}]};
 const SCORE_STORAGE_KEY = "english_study_test_scores_v1";
@@ -409,6 +413,7 @@ function gradeTest() {
     date: testDate,
     comment,
   });
+  if (window.StudySync) window.StudySync.pushState();
 
   document.getElementById("scoreHeadline").textContent = `${score} / ${total} (${pct}%)`;
   document.getElementById("scoreBreakdown").textContent = `Part 1 (Flashcards): ${p1Score} / ${p1Total} · Part 2 (Conversation): ${p2Score} / ${p2Total} · Date: ${testDate}`;
@@ -419,9 +424,12 @@ function gradeTest() {
 }
 
 document.getElementById("submitBtn").onclick = gradeTest;
-document.getElementById("retakeBtn").onclick = () => { renderTest(); window.scrollTo({ top: 0, behavior: "smooth" }); };
-document.getElementById("retakeTopBtn").onclick = () => { renderTest(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+document.getElementById("retakeBtn").onclick = () => { if (window.StudySync) window.StudySync.mountMiniBadge(document.getElementById("syncMiniBadge"));
+renderTest(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+document.getElementById("retakeTopBtn").onclick = () => { if (window.StudySync) window.StudySync.mountMiniBadge(document.getElementById("syncMiniBadge"));
+renderTest(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
+if (window.StudySync) window.StudySync.mountMiniBadge(document.getElementById("syncMiniBadge"));
 renderTest();
 </script>
 </body>
